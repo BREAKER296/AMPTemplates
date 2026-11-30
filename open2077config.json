@@ -1,0 +1,132 @@
+[
+    {
+        "DisplayName": "License Key",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "License key (op77_live_...) from https://open2077.net/account/keys. Passed to the server as environment variable OP77_LICENSE_KEY. Required to be listed.",
+        "Keywords": "license,key",
+        "FieldName": "LicenseKey",
+        "InputType": "password",
+        "ParamFieldName": "LicenseKey",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Name",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name shown in the launcher and server list",
+        "Keywords": "name",
+        "FieldName": "ServerName",
+        "InputType": "text",
+        "ParamFieldName": "ServerName",
+        "DefaultValue": "AMP Powered Open77 Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Description",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Server description",
+        "Keywords": "description",
+        "FieldName": "ServerDescription",
+        "InputType": "text",
+        "ParamFieldName": "ServerDescription",
+        "DefaultValue": "Hosted with AMP",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Visibility",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Public = listed, Unlisted/Private = hidden",
+        "Keywords": "",
+        "FieldName": "Visibility",
+        "InputType": "enum",
+        "ParamFieldName": "Visibility",
+        "DefaultValue": "Public",
+        "EnumValues": {
+            "Public": "Public",
+            "Unlisted": "Unlisted",
+            "Private": "Private"
+        }
+    },
+    {
+        "DisplayName": "Public IP / Hostname",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Public IP or hostname of this server (no LAN IP). Used for the public endpoint and the resource download URL.",
+        "Keywords": "ip,public,endpoint",
+        "FieldName": "PublicIP",
+        "InputType": "text",
+        "ParamFieldName": "PublicIP",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Tick Rate",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Server tick rate (Hz)",
+        "Keywords": "",
+        "FieldName": "TickRate",
+        "InputType": "number",
+        "ParamFieldName": "TickRate",
+        "DefaultValue": "30",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Log Level",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Minimum log level",
+        "Keywords": "",
+        "FieldName": "LogLevel",
+        "InputType": "enum",
+        "ParamFieldName": "LogLevel",
+        "DefaultValue": "info",
+        "EnumValues": {
+            "trace": "trace",
+            "debug": "debug",
+            "info": "info",
+            "warn": "warn",
+            "error": "error"
+        }
+    },
+    {
+        "DisplayName": "Additional Command Line Arguments",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Extra startup arguments, e.g. --snapshot-rate 20 or --check-config",
+        "Keywords": "custom,arguments",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "ParamFieldName": "CustomArgs",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Linux Download URL",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Updates:system_update:2",
+        "Description": "Direct link to the Linux .tar.gz from https://open2077.net/host (requires login). Leave empty if you upload the archive manually to open2077/serverfiles.",
+        "Keywords": "",
+        "FieldName": "LinuxDownloadURL",
+        "InputType": "text",
+        "ParamFieldName": "LinuxDownloadURL",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Windows Download URL",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Updates:system_update:2",
+        "Description": "Direct link to the Windows .zip from https://open2077.net/host (requires login).",
+        "Keywords": "",
+        "FieldName": "WindowsDownloadURL",
+        "InputType": "text",
+        "ParamFieldName": "WindowsDownloadURL",
+        "DefaultValue": "",
+        "EnumValues": {}
+    }
+]

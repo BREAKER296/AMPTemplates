@@ -1,0 +1,16 @@
+[
+    {
+        "Protocol": "UDP",
+        "Port": "11778",
+        "Name": "Game Port",
+        "Description": "Port used for game traffic (UDP)",
+        "Ref": "GamePort"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": "11779",
+        "Name": "Resource Download Port",
+        "Description": "HTTP port clients use to download server resources (TCP)",
+        "Ref": "DownloadPort"
+    }
+]
