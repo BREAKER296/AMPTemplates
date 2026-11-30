@@ -1,33 +1,25 @@
 [
     {
-        "UpdateStageName": "Open77 Server Download",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "FetchURL",
-        "UpdateSourceData": "{{LinuxDownloadURL}}",
-        "UpdateSourceArgs": "open77-server.tar.gz",
-        "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "UnzipUpdateSource": true,
-        "OverwriteExistingFiles": true,
-        "DeleteAfterExtract": true,
+        "UpdateStageName": "Create Server Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}",
         "SkipOnFailure": true
     },
     {
-        "UpdateStageName": "Open77 Server Download",
+        "UpdateStageName": "Open77 Server Download/Extract",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"URL='{{LinuxDownloadURL}}'; cd \\\"{{$FullBaseDir}}\\\" || exit 1; if [ -n \\\"$URL\\\" ]; then echo \\\"Downloading Open77 server...\\\"; wget -q -O open77-server.tar.gz \\\"$URL\\\" || { echo \\\"Download failed - check the Linux Download URL (links from open2077.net/host may expire)\\\"; exit 1; }; fi; ARCHIVE=$(ls -t *.tar.gz 2>/dev/null | head -n1); if [ -z \\\"$ARCHIVE\\\" ]; then if [ -f Open77.Server ]; then echo \\\"No new archive found - keeping installed server\\\"; exit 0; fi; echo \\\"No download URL set and no .tar.gz found. Set the Linux Download URL or upload the server .tar.gz to the serverfiles folder.\\\"; exit 1; fi; echo \\\"Extracting $ARCHIVE...\\\"; tar -xzf \\\"$ARCHIVE\\\" && rm -f \\\"$ARCHIVE\\\" || exit 1; if [ ! -f Open77.Server ]; then SUB=$(dirname \\\"$(find . -maxdepth 3 -type f -name Open77.Server | head -n1)\\\"); if [ -n \\\"$SUB\\\" ] && [ \\\"$SUB\\\" != . ]; then cp -a \\\"$SUB\\\"/. . && rm -rf \\\"$SUB\\\"; fi; fi; chmod +x Open77.Server 2>/dev/null; [ -f Open77.Server ] && echo \\\"Open77 server installed\\\" || { echo \\\"Open77.Server not found after extraction\\\"; exit 1; }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Open77 Server Download/Extract",
         "UpdateSourcePlatform": "Windows",
-        "UpdateSource": "FetchURL",
-        "UpdateSourceData": "{{WindowsDownloadURL}}",
-        "UpdateSourceArgs": "open77-server.zip",
-        "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "UnzipUpdateSource": true,
-        "OverwriteExistingFiles": true,
-        "DeleteAfterExtract": true,
-        "SkipOnFailure": true
-    },
-    {
-        "UpdateStageName": "Set Executable Flag",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "SetExecutableFlag",
-        "UpdateSourceArgs": "{{$FullBaseDir}}Open77.Server",
-        "SkipOnFailure": true
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $URL='{{WindowsDownloadURL}}'; Set-Location -Path '{{$FullBaseDir}}'; if ($URL) { Write-Output 'Downloading Open77 server...'; try { Invoke-WebRequest -UseBasicParsing -Uri $URL -OutFile open77-server.zip -ErrorAction Stop } catch { Write-Output 'Download failed - check the Windows Download URL'; exit 1 } }; $a = Get-ChildItem -Filter *.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $a) { if (Test-Path 'Open77.Server.exe') { Write-Output 'No new archive found - keeping installed server'; exit 0 }; Write-Output 'No download URL set and no .zip found. Set the Windows Download URL or upload the server .zip to the serverfiles folder.'; exit 1 }; Write-Output \\\"Extracting $($a.Name)...\\\"; Expand-Archive -Path $a.FullName -DestinationPath . -Force; Remove-Item $a.FullName -Force; if (-not (Test-Path 'Open77.Server.exe')) { $e = Get-ChildItem -Recurse -Depth 3 -Filter Open77.Server.exe | Select-Object -First 1; if ($e) { $d=$e.DirectoryName; Copy-Item -Path (Join-Path $d '*') -Destination . -Recurse -Force; Remove-Item $d -Recurse -Force } }; if (Test-Path 'Open77.Server.exe') { Write-Output 'Open77 server installed' } else { Write-Output 'Open77.Server.exe not found after extraction'; exit 1 }\"",
+        "SkipOnFailure": false
     }
 ]
