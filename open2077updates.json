@@ -21,5 +21,14 @@
         "UpdateSourceData": "powershell.exe",
         "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $URL='{{WindowsDownloadURL}}'; Set-Location -Path '{{$FullBaseDir}}'; if ($URL) { Write-Output 'Downloading Open77 server...'; try { Invoke-WebRequest -UseBasicParsing -Uri $URL -OutFile open77-server.zip -ErrorAction Stop } catch { Write-Output 'Download failed - check the Windows Download URL'; exit 1 } }; $a = Get-ChildItem -Filter *.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $a) { if (Test-Path 'Open77.Server.exe') { Write-Output 'No new archive found - keeping installed server'; exit 0 }; Write-Output 'No download URL set and no .zip found. Set the Windows Download URL or upload the server .zip to the serverfiles folder.'; exit 1 }; Write-Output \\\"Extracting $($a.Name)...\\\"; Expand-Archive -Path $a.FullName -DestinationPath . -Force; Remove-Item $a.FullName -Force; if (-not (Test-Path 'Open77.Server.exe')) { $e = Get-ChildItem -Recurse -Depth 3 -Filter Open77.Server.exe | Select-Object -First 1; if ($e) { $d=$e.DirectoryName; Copy-Item -Path (Join-Path $d '*') -Destination . -Recurse -Force; Remove-Item $d -Recurse -Force } }; if (Test-Path 'Open77.Server.exe') { Write-Output 'Open77 server installed' } else { Write-Output 'Open77.Server.exe not found after extraction'; exit 1 }\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create default server.jsonc",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\"identity\": {\"name\": \"AMP Powered Open77 Server\", \"visibility\": \"public\"}, \"network\": {\"port\": 11778}, \"masterServer\": {\"enabled\": true, \"url\": \"https://master.open2077.net/\", \"licenseKey\": null}, \"logging\": {\"level\": \"info\"}}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}server.jsonc",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
     }
 ]
