@@ -46,6 +46,22 @@ read_frame() {
     return 0
 }
 
+# print_body <json> <status>: show "output" (or "error") from the command result
+print_body() {
+    local b="$1" out err
+    out=$(printf '%s' "$b" | grep -o '"output": *"\(\\.\|[^"\\]\)*"' | head -n1 | sed 's/^"output": *"//; s/"$//')
+    err=$(printf '%s' "$b" | grep -o '"error": *"\(\\.\|[^"\\]\)*"' | head -n1 | sed 's/^"error": *"//; s/"$//')
+    if [ -n "$out" ] || [[ "$b" =~ \"output\":\ *\"\" ]]; then
+        out=${out//\\\"/\"}
+        printf '%b\n' "$out" | sed 's/^/[RCON] /'
+    elif [ -n "$err" ]; then
+        echo "[RCON] Error: ${err//\\\"/\"}"
+    else
+        echo "[RCON] $b"
+    fi
+    [ -n "$2" ] && [ "$2" != "200" ] && echo "[RCON] (status $2)"
+}
+
 run_cmd() {
     local cmd="$1"
     if ! exec 3<>"/dev/tcp/127.0.0.1/$PORT" 2>/dev/null; then
@@ -62,16 +78,31 @@ run_cmd() {
         exec 3<&-; return
     fi
     send_frame "{\"id\":2,\"op\":\"command\",\"command\":\"$(json_escape "$cmd")\"}"
-    local t=15 got=0
+    local t=15 got=0 body="" status=""
     while read_frame "$t"; do
         got=1
-        echo "[AMP-RCON] $FRAME"
         case "$FRAME" in
-            *'"type":"end"'*|*'"type":"error"'*) break ;;
+            *'"type":"response"'*)
+                status=$(printf '%s' "$FRAME" | grep -o '"status":[0-9]*' | head -n1 | cut -d: -f2) ;;
+            *'"type":"data"'*)
+                body+=$(printf '%s' "$FRAME" | sed -n 's/.*"data":"\([A-Za-z0-9+\/=]*\)".*/\1/p' | base64 -d 2>/dev/null) ;;
+            *'"type":"end"'*)
+                if [[ "$FRAME" != *'"error":null'* ]]; then echo "[RCON] Error: $FRAME"; fi
+                break ;;
+            *'"type":"error"'*|*'"ok":false'*)
+                echo "[RCON] Error: $FRAME"; break ;;
+            *)
+                echo "[RCON] $FRAME" ;;
         esac
         t=3
     done
-    [ "$got" -eq 1 ] || echo "[AMP-RCON] No reply to: $cmd"
+    if [ "$got" -eq 0 ]; then
+        echo "[RCON] No reply to: $cmd"
+    elif [ -n "$body" ]; then
+        print_body "$body" "$status"
+    elif [ -n "$status" ] && [ "$status" != "200" ]; then
+        echo "[RCON] HTTP status $status"
+    fi
     exec 3<&-
 }
 
