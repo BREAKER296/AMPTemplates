@@ -217,7 +217,7 @@
         "DisplayName": "Invite Codes",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Access:lock:2",
-        "Description": "Comma-separated invite codes (letters, numbers, - and _ only). A player entering a code is whitelisted immediately. Applied on Update. Turn the whitelist on once by typing whitelist.on into the AMP console.",
+        "Description": "Comma-separated invite codes (letters, numbers, - and _ only). Entered in the form's invite code field, a code whitelists the player at once. Requires 'Show Application / Invite Code Form' ON. Applied on Update. Turn the whitelist on once with whitelist.on in the AMP console.",
         "Keywords": "whitelist,password,invite,preflight",
         "FieldName": "InviteCodes",
         "InputType": "text",
@@ -226,15 +226,15 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Allow Whitelist Applications",
+        "DisplayName": "Show Application / Invite Code Form",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Access:lock:2",
-        "Description": "Show an application form to players who are not whitelisted (approve with whitelist.approve <userId>). Applied on Update.",
+        "Description": "Players who are not whitelisted get a form with an application text AND an invite code field. Must be ON for invite codes to be usable. OFF: they only see their player id. Applied on Update, then 'ensure open77_preflight' in the console.",
         "Keywords": "whitelist,password,invite,preflight",
         "FieldName": "WhitelistApplications",
         "InputType": "checkbox",
         "ParamFieldName": "WhitelistApplications",
-        "DefaultValue": "false",
+        "DefaultValue": "true",
         "EnumValues": {
             "False": "false",
             "True": "true"
