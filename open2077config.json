@@ -39,7 +39,7 @@
         "DisplayName": "Visibility",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Public = listed, Unlisted/Private = hidden",
+        "Description": "Public = shown in the server list. Unlisted = hidden from the list, players join via Direct Connect or invite link. (Private is rejected by the master server.)",
         "Keywords": "",
         "FieldName": "Visibility",
         "InputType": "enum",
@@ -47,8 +47,7 @@
         "DefaultValue": "Public",
         "EnumValues": {
             "Public": "Public",
-            "Unlisted": "Unlisted",
-            "Private": "Private"
+            "Unlisted": "Unlisted"
         }
     },
     {
