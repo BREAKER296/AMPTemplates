@@ -9,6 +9,9 @@ cd "$(dirname "$0")" || exit 1
 PORT="${OP77_BRIDGE_RCON_PORT:-11782}"
 
 # RCON password: use OP77_RCON_PASSWORD if set (min. 16 chars), else a random persisted one
+if [ -n "$OP77_RCON_PASSWORD" ] && [ "${#OP77_RCON_PASSWORD}" -lt 16 ]; then
+    echo "[AMP-RCON] Remote Admin Password is shorter than 16 characters - using an internal random password instead"
+fi
 if [ "${#OP77_RCON_PASSWORD}" -lt 16 ]; then
     if [ ! -s .rcon-password ]; then
         (umask 077; head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40 > .rcon-password)
