@@ -7,11 +7,31 @@
         "SkipOnFailure": true
     },
     {
+        "UpdateStageName": "Open2077 Helper Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/BREAKER296/AMPTemplates/main/open2077-tools.sh",
+        "UpdateSourceArgs": "open2077-tools.sh",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Open2077 Helper Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/BREAKER296/AMPTemplates/main/open2077-tools.ps1",
+        "UpdateSourceArgs": "open2077-tools.ps1",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Open77 Server Download/Extract",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"URL='{{LinuxDownloadURL}}'; cd \\\"{{$FullBaseDir}}\\\" || exit 1; if [ -z \\\"$URL\\\" ]; then echo \\\"No download URL set - looking up latest stable build on open2077.net/host...\\\"; UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'; for P in https://open2077.net/host https://open2077.net/en/host https://open2077.net/de/host; do PAGE=$(wget -qO- --user-agent=\\\"$UA\\\" \\\"$P\\\" 2>/dev/null || curl -fsSL -A \\\"$UA\\\" \\\"$P\\\" 2>/dev/null); URL=$(printf '%s' \\\"$PAGE\\\" | sed -e 's|\\\\\\\\u002[Ff]|/|g' -e 's|\\\\\\\\/|/|g' -e 's|&#43;|+|g' -e 's|%2[Bb]|+|g' | grep -oE 'https://cdn\\\\.open77\\\\.dev/server/[^\\\\\\\"<> ]+-linux-x64\\\\.tar\\\\.gz' | head -n1); [ -n \\\"$URL\\\" ] && break; echo \\\"  $P: ${#PAGE} bytes received, no Linux build link found\\\"; done; [ -n \\\"$URL\\\" ] && echo \\\"Latest build: $URL\\\" || echo \\\"Could not detect latest build automatically\\\"; fi; if [ -n \\\"$URL\\\" ]; then VER=$(basename \\\"$(dirname \\\"$URL\\\")\\\"); if [ -f Open77.Server ] && [ \\\"$(cat .open77-version 2>/dev/null)\\\" = \\\"$VER\\\" ]; then echo \\\"Open77 server $VER is already installed - skipping download\\\"; else echo \\\"Downloading Open77 server $VER...\\\"; wget -q -O open77-server.tar.gz \\\"$URL\\\" || { echo \\\"Download failed - check the Linux Download URL\\\"; rm -f open77-server.tar.gz; exit 1; }; fi; fi; ARCHIVE=$(ls -t *.tar.gz 2>/dev/null | head -n1); if [ -z \\\"$ARCHIVE\\\" ]; then if [ -f Open77.Server ]; then exit 0; fi; echo \\\"No server found. Set the Linux Download URL or upload the server .tar.gz to the serverfiles folder.\\\"; exit 1; fi; echo \\\"Extracting $ARCHIVE...\\\"; tar -xzf \\\"$ARCHIVE\\\" && rm -f \\\"$ARCHIVE\\\" || exit 1; if [ ! -f Open77.Server ]; then SUB=$(dirname \\\"$(find . -maxdepth 3 -type f -name Open77.Server | head -n1)\\\"); if [ -n \\\"$SUB\\\" ] && [ \\\"$SUB\\\" != . ]; then cp -a \\\"$SUB\\\"/. . && rm -rf \\\"$SUB\\\"; fi; fi; chmod +x Open77.Server 2>/dev/null; [ -n \\\"$VER\\\" ] && echo \\\"$VER\\\" > .open77-version; [ -f Open77.Server ] && echo \\\"Open77 server ${VER:-(manual upload)} installed\\\" || { echo \\\"Open77.Server not found after extraction\\\"; exit 1; }\"",
+        "UpdateSourceArgs": "\"{{$FullBaseDir}}open2077-tools.sh\" install \"{{LinuxDownloadURL}}\"",
         "SkipOnFailure": false
     },
     {
@@ -19,7 +39,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $URL='{{WindowsDownloadURL}}'; Set-Location -Path '{{$FullBaseDir}}'; if (-not $URL) { Write-Output 'No download URL set - looking up latest stable build on open2077.net/host...'; try { $h=(Invoke-WebRequest -UseBasicParsing -Uri 'https://open2077.net/host').Content; $m=[regex]::Match($h,'https://cdn\\\\.open77\\\\.dev/server/[^\\\\\\\"<> ]+-win-x64\\\\.zip'); if ($m.Success) { $URL=$m.Value; Write-Output \\\"Latest build: $URL\\\" } } catch { Write-Output 'Could not detect latest build automatically' } }; $VER=''; if ($URL) { $VER=Split-Path (Split-Path $URL -Parent) -Leaf; $cur=''; if (Test-Path '.open77-version') { $cur=(Get-Content '.open77-version' -Raw).Trim() }; if ((Test-Path 'Open77.Server.exe') -and ($cur -eq $VER)) { Write-Output \\\"Open77 server $VER is already installed - skipping download\\\" } else { Write-Output \\\"Downloading Open77 server $VER...\\\"; try { Invoke-WebRequest -UseBasicParsing -Uri $URL -OutFile open77-server.zip -ErrorAction Stop } catch { Write-Output 'Download failed - check the Windows Download URL'; exit 1 } } }; $a = Get-ChildItem -Filter *.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $a) { if (Test-Path 'Open77.Server.exe') { exit 0 }; Write-Output 'No server found. Set the Windows Download URL or upload the server .zip to the serverfiles folder.'; exit 1 }; Write-Output \\\"Extracting $($a.Name)...\\\"; Expand-Archive -Path $a.FullName -DestinationPath . -Force; Remove-Item $a.FullName -Force; if (-not (Test-Path 'Open77.Server.exe')) { $e = Get-ChildItem -Recurse -Depth 3 -Filter Open77.Server.exe | Select-Object -First 1; if ($e) { $d=$e.DirectoryName; Copy-Item -Path (Join-Path $d '*') -Destination . -Recurse -Force; Remove-Item $d -Recurse -Force } }; if ($VER) { Set-Content -Path '.open77-version' -Value $VER }; if (Test-Path 'Open77.Server.exe') { Write-Output 'Open77 server installed' } else { Write-Output 'Open77.Server.exe not found after extraction'; exit 1 }\"",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -File \"{{$FullBaseDir}}open2077-tools.ps1\" install \"{{WindowsDownloadURL}}\"",
         "SkipOnFailure": false
     },
     {
@@ -53,7 +73,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" || exit 1; F=resources/system/open77_preflight/config.lua; if [ ! -f \\\"$F\\\" ]; then echo \\\"$F not found - invite codes not applied\\\"; exit 0; fi; CODES=$(printf '%s' '{{InviteCodes}}' | tr -cd 'A-Za-z0-9,_-'); LUA=$(printf '%s' \\\"$CODES\\\" | tr ',' '\\\\n' | sed '/^$/d;s/.*/\\\"&\\\"/' | paste -sd, -); sed -i '/-- AMP-MANAGED-BEGIN/,/-- AMP-MANAGED-END/d' \\\"$F\\\"; printf '%s\\\\n' '-- AMP-MANAGED-BEGIN (set in AMP: Open2077 > Access)' 'PreflightConfig = PreflightConfig or {}' 'PreflightConfig.whitelist = PreflightConfig.whitelist or {}' \\\"PreflightConfig.whitelist.inviteCodes = { $LUA }\\\" 'PreflightConfig.whitelist.applications = {{WhitelistApplications}}' '-- AMP-MANAGED-END' >> \\\"$F\\\"; echo \\\"Invite codes applied to $F\\\"\"",
+        "UpdateSourceArgs": "\"{{$FullBaseDir}}open2077-tools.sh\" access \"{{InviteCodes}}\" \"{{WhitelistApplications}}\"",
         "SkipOnFailure": true
     },
     {
@@ -61,7 +81,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path '{{$FullBaseDir}}'; $F='resources/system/open77_preflight/config.lua'; if (-not (Test-Path $F)) { Write-Output \\\"$F not found - invite codes not applied\\\"; exit 0 }; $codes = ('{{InviteCodes}}' -replace '[^A-Za-z0-9,_-]','').Split(',') | Where-Object { $_ } | ForEach-Object { '\\\"' + $_ + '\\\"' }; $c = Get-Content -Raw $F; $c = [regex]::Replace($c, '(?s)-- AMP-MANAGED-BEGIN.*?-- AMP-MANAGED-END\\\\r?\\\\n?', ''); $b = \\\"-- AMP-MANAGED-BEGIN (set in AMP: Open2077 > Access)`nPreflightConfig = PreflightConfig or {}`nPreflightConfig.whitelist = PreflightConfig.whitelist or {}`nPreflightConfig.whitelist.inviteCodes = { $($codes -join ',') }`nPreflightConfig.whitelist.applications = {{WhitelistApplications}}`n-- AMP-MANAGED-END`n\\\"; Set-Content -Path $F -Value ($c.TrimEnd() + \\\"`n\\\" + $b) -NoNewline; Write-Output \\\"Invite codes applied to $F\\\"\"",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -File \"{{$FullBaseDir}}open2077-tools.ps1\" access \"{{InviteCodes}}\" \"{{WhitelistApplications}}\"",
         "SkipOnFailure": true
     }
 ]
