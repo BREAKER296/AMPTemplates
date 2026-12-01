@@ -182,7 +182,7 @@
         "DisplayName": "Invite Codes",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Access:lock:2",
-        "Description": "Comma-separated invite codes (letters, numbers, - and _ only). A player entering a code is whitelisted immediately. Applied on Update. Then turn the whitelist on once with the console command whitelist.on",
+        "Description": "Comma-separated invite codes (letters, numbers, - and _ only). A player entering a code is whitelisted immediately. Applied on Update. Turn the whitelist on once by typing whitelist.on into the AMP console.",
         "Keywords": "whitelist,password,invite,preflight",
         "FieldName": "InviteCodes",
         "InputType": "text",

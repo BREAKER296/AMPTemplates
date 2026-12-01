@@ -23,6 +23,23 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "AMP Console Bridge Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/BREAKER296/AMPTemplates/main/open2077-amp-console.sh",
+        "UpdateSourceArgs": "open2077-amp-console.sh",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "AMP Console Bridge Executable Flag",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "SetExecutableFlag",
+        "UpdateSourceArgs": "{{$FullBaseDir}}open2077-amp-console.sh",
+        "SkipOnFailure": true
+    },
+    {
         "UpdateStageName": "Create default server.jsonc",
         "UpdateSourcePlatform": "All",
         "UpdateSource": "CreateFile",
