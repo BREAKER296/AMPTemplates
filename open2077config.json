@@ -52,6 +52,21 @@
         }
     },
     {
+        "DisplayName": "Max Players",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players on the server at one time (network.maximumPlayers)",
+        "Keywords": "max,players,maxplayers,slots",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "1000",
+        "ParamFieldName": "MaxPlayers",
+        "DefaultValue": "32",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
         "DisplayName": "Public IP / Hostname",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
@@ -68,12 +83,40 @@
         "DisplayName": "Tick Rate",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Server tick rate (Hz)",
+        "Description": "Simulation tick rate (simulation.tickRate)",
         "Keywords": "",
         "FieldName": "TickRate",
         "InputType": "number",
         "ParamFieldName": "TickRate",
         "DefaultValue": "30",
+        "EnumValues": {},
+        "Suffix": "Hz"
+    },
+    {
+        "DisplayName": "Snapshot Rate",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Network snapshot rate (simulation.snapshotRate). Leave empty for the server default.",
+        "Keywords": "snapshot,rate,network",
+        "FieldName": "SnapshotRate",
+        "InputType": "number",
+        "ParamFieldName": "snapshot-rate",
+        "IncludeInCommandLine": true,
+        "SkipIfEmpty": true,
+        "DefaultValue": "",
+        "Suffix": "Hz",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Region",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Region shown for the server (convars.server_region), e.g. eu",
+        "Keywords": "region,location",
+        "FieldName": "ServerRegion",
+        "InputType": "text",
+        "ParamFieldName": "ServerRegion",
+        "DefaultValue": "eu",
         "EnumValues": {}
     },
     {
