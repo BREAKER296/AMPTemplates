@@ -149,6 +149,21 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Enable Warden (Web Admin Panel)",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Access:lock:2",
+        "Description": "Enables the Warden web admin panel on port 11780 (live console, whitelist & bans, players, logs). Access it via SSH tunnel: ssh -L 11780:127.0.0.1:11780 user@yourserver, then open http://localhost:11780. The one-time setup PIN is printed in the console on first start. Restart after changing.",
+        "Keywords": "warden,admin,panel,console,whitelist",
+        "FieldName": "EnableWarden",
+        "InputType": "checkbox",
+        "ParamFieldName": "EnableWarden",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--set warden.enabled=true --set warden.bind=0.0.0.0:11780 "
+        }
+    },
+    {
         "DisplayName": "Require Preflight Check",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Access:lock:2",

@@ -12,5 +12,12 @@
         "Name": "Resource Download Port",
         "Description": "HTTP port clients use to download server resources (TCP)",
         "Ref": "DownloadPort"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": "11780",
+        "Name": "Warden Admin Panel",
+        "Description": "Warden web admin panel (TCP). Only used if Warden is enabled. Do not expose publicly - use an SSH tunnel or firewall rule.",
+        "Ref": "WardenPort"
     }
 ]
