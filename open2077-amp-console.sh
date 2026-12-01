@@ -20,7 +20,50 @@ if [ "${#OP77_RCON_PASSWORD}" -lt 16 ]; then
 fi
 export OP77_RCON_PASSWORD
 
-./Open77.Server "$@" \
+# --- Branding: banner / icon from AMP (URL or file name in serverfiles) ---
+# get_image <value> <basename> <allowed exts> -> prints the local file name
+get_image() {
+    local val="$1" base="$2" allowed="$3" ext f
+    [ -z "$val" ] && return 1
+    if [[ "$val" =~ ^https?:// ]]; then
+        ext="${val##*.}"; ext="${ext%%[?#]*}"; ext=$(printf '%s' "$ext" | tr 'A-Z' 'a-z')
+        [ "$ext" = jpeg ] && ext=jpg
+        [[ " $allowed " == *" $ext "* ]] || ext="${allowed%% *}"
+        f="$base.$ext"
+        if wget -q -O "$f.tmp" "$val" 2>/dev/null || curl -fsSL -o "$f.tmp" "$val" 2>/dev/null; then
+            mv -f "$f.tmp" "$f"
+        else
+            rm -f "$f.tmp"
+            echo "[AMP] Could not download $val" >&2
+            [ -f "$f" ] || return 1
+            echo "[AMP] Using the previously downloaded $f" >&2
+        fi
+    else
+        f="$val"
+    fi
+    if [[ "$f" == */* || "$f" == *" "* || ! -f "$f" ]]; then
+        echo "[AMP] Image '$f' not found in serverfiles (use a URL or a plain file name without spaces)" >&2
+        return 1
+    fi
+    printf '%s' "$f"
+}
+BRANDING=()
+BANNER=$(get_image "$OP77_AMP_BANNER" server-banner "jpg png webp") || BANNER=""
+ICON=$(get_image "$OP77_AMP_ICON" server-icon "png") || ICON=""
+if [ -n "$ICON" ] && [ "$(stat -c %s "$ICON")" -gt 262144 ]; then
+    echo "[AMP] Icon $ICON is larger than 256 KiB - not used" >&2; ICON=""
+fi
+TOTAL=0
+[ -n "$BANNER" ] && TOTAL=$((TOTAL + $(stat -c %s "$BANNER")))
+[ -n "$ICON" ] && TOTAL=$((TOTAL + $(stat -c %s "$ICON")))
+if [ -n "$BANNER" ] && [ "$TOTAL" -gt 387000 ]; then
+    echo "[AMP] Banner + icon are $((TOTAL / 1024)) KiB together (limit ~378 KiB) - banner NOT used, otherwise the server would drop out of the list. Save the banner as JPEG/WebP ~80% quality." >&2
+    BANNER=""
+fi
+[ -n "$BANNER" ] && BRANDING+=(--set "identity.banner=$BANNER") && echo "[AMP] Banner: $BANNER ($(( $(stat -c %s "$BANNER") / 1024 )) KiB)"
+[ -n "$ICON" ] && BRANDING+=(--set "identity.icon=$ICON") && echo "[AMP] Icon: $ICON ($(( $(stat -c %s "$ICON") / 1024 )) KiB)"
+
+./Open77.Server "$@" "${BRANDING[@]}" \
     --set rcon.enabled=true \
     --set rcon.bindAddress=127.0.0.1 \
     --set rcon.port="$PORT" < /dev/null &

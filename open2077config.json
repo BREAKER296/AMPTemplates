@@ -36,6 +36,30 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Banner Image",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Banner shown on your server page in the launcher. Image URL (https://...) or file name of an image uploaded to serverfiles. PNG/JPEG/WebP, 2:1 to 5:1, recommended 1200x400. Banner + icon together must stay under ~378 KiB. Linux only. Restart after changing.",
+        "Keywords": "banner,image,branding,header",
+        "FieldName": "BannerImage",
+        "InputType": "text",
+        "ParamFieldName": "BannerImage",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Icon",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Square PNG icon (64-512 px, recommended 256x256, max 256 KiB). Image URL (https://...) or file name in serverfiles. Linux only. Restart after changing.",
+        "Keywords": "icon,logo,image,branding",
+        "FieldName": "IconImage",
+        "InputType": "text",
+        "ParamFieldName": "IconImage",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
         "DisplayName": "Visibility",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
