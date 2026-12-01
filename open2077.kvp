@@ -21,7 +21,7 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=[]
 Meta.ConfigReleaseState=EarlyWorkInProgress
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=16
+Meta.ConfigVersion=17
 Meta.ReleaseNotes=
 Meta.BreakingReleaseNotes=
 Meta.AppConfigId=6f5e8a1a-b11e-4f05-be6b-305c45a4b091
@@ -35,7 +35,7 @@ App.ExecutableLinux=/bin/bash
 App.WorkingDir=serverfiles
 App.LinuxCommandLineArgs=./open2077-amp-console.sh
 App.WindowsCommandLineArgs=
-App.CommandLineArgs={{$PlatformArgs}} --no-setup --config server.jsonc --port {{$GamePort}} --public-ip {{PublicIP}} --name "{{ServerName}}" --description "{{ServerDescription}}" --visibility {{Visibility}} --max-players {{$MaxUsers}} --tick-rate {{TickRate}} --log-level {{LogLevel}} --set convars.server_region={{ServerRegion}} --set resources.download.listenUrl=http://0.0.0.0:{{$DownloadPort}}/ --set resources.download.publicBaseUrl=http://{{PublicIP}}:{{$DownloadPort}}/ {{RequirePreflight}}{{EnableWarden}}{{$FormattedArgs}} {{CustomArgs}}
+App.CommandLineArgs={{$PlatformArgs}} --no-setup --config server.jsonc --port {{$GamePort}} --public-ip {{PublicIP}} --name "{{ServerName}}" --description "{{ServerDescription}}" --visibility {{Visibility}} --max-players {{$MaxUsers}} --tick-rate {{TickRate}} --log-level {{LogLevel}} --set identity.locale={{Locale}} --set resources.download.listenUrl=http://0.0.0.0:{{$DownloadPort}}/ --set resources.download.publicBaseUrl=http://{{PublicIP}}:{{$DownloadPort}}/ {{RequirePreflight}}{{EnableWarden}}{{$FormattedArgs}} {{CustomArgs}}
 App.UseLinuxIOREDIR=False
 App.EnvironmentVariables={"OP77_LICENSE_KEY":"{{LicenseKey}}","OP77_RCON_PASSWORD":"{{$RemoteAdminPassword}}","OP77_AMP_BANNER":"{{BannerImage}}","OP77_AMP_ICON":"{{IconImage}}"}
 App.CommandLineParameterFormat=--{0} "{1}"

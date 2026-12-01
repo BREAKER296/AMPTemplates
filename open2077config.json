@@ -131,16 +131,27 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Server Region",
+        "DisplayName": "Server Language / Region",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Region shown for the server (convars.server_region), e.g. eu",
-        "Keywords": "region,location",
-        "FieldName": "ServerRegion",
-        "InputType": "text",
-        "ParamFieldName": "ServerRegion",
-        "DefaultValue": "eu",
-        "EnumValues": {}
+        "Description": "Locale of the server (identity.locale). The launcher derives the region flag and language from it, e.g. de-DE shows DE.",
+        "Keywords": "region,locale,language,country,flag",
+        "FieldName": "Locale",
+        "InputType": "enum",
+        "ParamFieldName": "Locale",
+        "DefaultValue": "de-DE",
+        "EnumValues": {
+            "de-DE": "Deutsch – Deutschland (DE)",
+            "de-AT": "Deutsch – Österreich (AT)",
+            "de-CH": "Deutsch – Schweiz (CH)",
+            "en-GB": "English – United Kingdom (GB)",
+            "en-US": "English – United States (US)",
+            "fr-FR": "Français – France (FR)",
+            "nl-NL": "Nederlands – Nederland (NL)",
+            "pl-PL": "Polski – Polska (PL)",
+            "es-ES": "Español – España (ES)",
+            "it-IT": "Italiano – Italia (IT)"
+        }
     },
     {
         "DisplayName": "Log Level",
