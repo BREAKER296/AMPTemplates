@@ -30,5 +30,21 @@
         "UpdateSourceArgs": "{{$FullBaseDir}}server.jsonc",
         "OverwriteExistingFiles": false,
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Apply Invite Codes",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" || exit 1; F=resources/system/open77_preflight/config.lua; if [ ! -f \\\"$F\\\" ]; then echo \\\"$F not found - invite codes not applied\\\"; exit 0; fi; CODES=$(printf '%s' '{{InviteCodes}}' | tr -cd 'A-Za-z0-9,_-'); LUA=$(printf '%s' \\\"$CODES\\\" | tr ',' '\\\\n' | sed '/^$/d;s/.*/\\\"&\\\"/' | paste -sd, -); sed -i '/-- AMP-MANAGED-BEGIN/,/-- AMP-MANAGED-END/d' \\\"$F\\\"; printf '%s\\\\n' '-- AMP-MANAGED-BEGIN (set in AMP: Open2077 > Access)' 'PreflightConfig = PreflightConfig or {}' 'PreflightConfig.whitelist = PreflightConfig.whitelist or {}' \\\"PreflightConfig.whitelist.inviteCodes = { $LUA }\\\" 'PreflightConfig.whitelist.applications = {{WhitelistApplications}}' '-- AMP-MANAGED-END' >> \\\"$F\\\"; echo \\\"Invite codes applied to $F\\\"\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Apply Invite Codes",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path '{{$FullBaseDir}}'; $F='resources/system/open77_preflight/config.lua'; if (-not (Test-Path $F)) { Write-Output \\\"$F not found - invite codes not applied\\\"; exit 0 }; $codes = ('{{InviteCodes}}' -replace '[^A-Za-z0-9,_-]','').Split(',') | Where-Object { $_ } | ForEach-Object { '\\\"' + $_ + '\\\"' }; $c = Get-Content -Raw $F; $c = [regex]::Replace($c, '(?s)-- AMP-MANAGED-BEGIN.*?-- AMP-MANAGED-END\\\\r?\\\\n?', ''); $b = \\\"-- AMP-MANAGED-BEGIN (set in AMP: Open2077 > Access)`nPreflightConfig = PreflightConfig or {}`nPreflightConfig.whitelist = PreflightConfig.whitelist or {}`nPreflightConfig.whitelist.inviteCodes = { $($codes -join ',') }`nPreflightConfig.whitelist.applications = {{WhitelistApplications}}`n-- AMP-MANAGED-END`n\\\"; Set-Content -Path $F -Value ($c.TrimEnd() + \\\"`n\\\" + $b) -NoNewline; Write-Output \\\"Invite codes applied to $F\\\"\"",
+        "SkipOnFailure": true
     }
 ]

@@ -55,13 +55,14 @@
         "DisplayName": "Public IP / Hostname",
         "Category": "Open2077:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Public IP or hostname of this server (no LAN IP). Used for the public endpoint and the resource download URL.",
+        "Description": "REQUIRED. Public IP of this server (no LAN IP, e.g. 203.0.113.10). Used for the public endpoint and the resource download URL.",
         "Keywords": "ip,public,endpoint",
         "FieldName": "PublicIP",
         "InputType": "text",
         "ParamFieldName": "PublicIP",
         "DefaultValue": "",
-        "EnumValues": {}
+        "EnumValues": {},
+        "Required": true
     },
     {
         "DisplayName": "Tick Rate",
@@ -106,9 +107,51 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Require Preflight Check",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Access:lock:2",
+        "Description": "Players must pass the preflight check (whitelist/invite code screen) before joining. Requires launcher 0.2.21+. Restart after changing.",
+        "Keywords": "whitelist,password,invite,preflight",
+        "FieldName": "RequirePreflight",
+        "InputType": "checkbox",
+        "ParamFieldName": "RequirePreflight",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--set preflight.enabled=true --set preflight.resource=open77_preflight --set preflight.required=true "
+        }
+    },
+    {
+        "DisplayName": "Invite Codes",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Access:lock:2",
+        "Description": "Comma-separated invite codes (letters, numbers, - and _ only). A player entering a code is whitelisted immediately. Applied on Update. Then turn the whitelist on once with the console command whitelist.on",
+        "Keywords": "whitelist,password,invite,preflight",
+        "FieldName": "InviteCodes",
+        "InputType": "text",
+        "ParamFieldName": "InviteCodes",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Allow Whitelist Applications",
+        "Category": "Open2077:stadia_controller",
+        "Subcategory": "Access:lock:2",
+        "Description": "Show an application form to players who are not whitelisted (approve with whitelist.approve <userId>). Applied on Update.",
+        "Keywords": "whitelist,password,invite,preflight",
+        "FieldName": "WhitelistApplications",
+        "InputType": "checkbox",
+        "ParamFieldName": "WhitelistApplications",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
         "DisplayName": "Linux Download URL",
         "Category": "Open2077:stadia_controller",
-        "Subcategory": "Updates:system_update:2",
+        "Subcategory": "Updates:system_update:3",
         "Description": "Direct link to the Linux .tar.gz from https://open2077.net/host (requires login). Leave empty if you upload the archive manually to open2077/serverfiles.",
         "Keywords": "",
         "FieldName": "LinuxDownloadURL",
@@ -120,7 +163,7 @@
     {
         "DisplayName": "Windows Download URL",
         "Category": "Open2077:stadia_controller",
-        "Subcategory": "Updates:system_update:2",
+        "Subcategory": "Updates:system_update:3",
         "Description": "Direct link to the Windows .zip from https://open2077.net/host (requires login).",
         "Keywords": "",
         "FieldName": "WindowsDownloadURL",
