@@ -160,7 +160,7 @@
         "DefaultValue": "",
         "EnumValues": {
             "False": "",
-            "True": "--set warden.enabled=true --set warden.bind=0.0.0.0:11780 "
+            "True": "--set warden.enabled=true --set warden.listenUrl=http://0.0.0.0:11780 "
         }
     },
     {
