@@ -116,9 +116,17 @@ fi
 
 # --- 3. server ---------------------------------------------------------------
 log "Starting $EXE (Wine $(wine --version 2>/dev/null), display $DISPLAY)"
+# Output filter: the server dumps its full configuration (incl. passwords) and
+# every loaded module/car at start. Drop those lines and mask any password value.
+filter_output() {
+    sed -u -E \
+        -e '/^\[[^]]+\] \[(server|others)\] \[info\] ([[:space:]]|[][{}],?$|Allowed Cars: |Module: |ServerConfiguration pasted|BuildSeasonDefinitionRequest pasted)/d' \
+        -e '/^([0-9]+:)?[0-9a-f]{4}:(fixme|err|warn):/d' \
+        -e 's/("[a-z_]*password[a-z_]*"[[:space:]]*:[[:space:]]*)"[^"]*"/\1"***"/g'
+}
 wine "./$EXE" -log_debug=gameplay "${EXTRA[@]}" \
     -serverconfig "$SERVER_PAYLOAD" \
-    -seasondefinition "$SEASON_PAYLOAD" &
+    -seasondefinition "$SEASON_PAYLOAD" > >(filter_output) 2>&1 &
 SERVER_PID=$!
 
 wait "$SERVER_PID"
