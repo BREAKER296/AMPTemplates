@@ -11,7 +11,9 @@
 cd "$(dirname "$0")" || exit 1
 
 EXE=AssettoCorsaEVOServer.exe
-GEN="${ACEVO_GENERATOR_DIR:?ACEVO_GENERATOR_DIR not set}/scripts/launch_payloads.py"
+GEN_DIR="${ACEVO_GENERATOR_DIR:-$(cd .. && pwd)/generator}"
+GEN="$GEN_DIR/scripts/launch_payloads.py"
+unset ACEVO_GENERATOR_DIR   # only used by this script; the generator warns about unknown ACEVO_* vars
 RUN_DIR="$(mktemp -d /tmp/acevo.XXXXXX)"
 XVFB_PID=""
 SERVER_PID=""
@@ -101,9 +103,15 @@ fi
 if [ ! -f "$WINEPREFIX/system.reg" ]; then
     log "First start: creating Wine prefix (this takes a minute)..."
     mkdir -p "$WINEPREFIX"
-    wineboot --init >/dev/null 2>&1
-    wineserver -w >/dev/null 2>&1
-    log "Wine prefix ready"
+    # mscoree/mshtml disabled: otherwise Wine opens a "install Wine Mono/Gecko?" dialog
+    # on the invisible Xvfb display and waits forever
+    if WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d" timeout 300 wineboot --init >/dev/null 2>&1; then
+        timeout 120 wineserver -w >/dev/null 2>&1
+        log "Wine prefix ready"
+    else
+        log "Warning: wineboot did not finish within 5 minutes - continuing anyway"
+        wineserver -k >/dev/null 2>&1
+    fi
 fi
 
 # --- 3. server ---------------------------------------------------------------
