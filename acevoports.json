@@ -1,0 +1,16 @@
+[
+    {
+        "Protocol": "Both",
+        "Port": "9700",
+        "Name": "Game Port",
+        "Description": "Game traffic (TCP and UDP use the same port)",
+        "Ref": "GamePort"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": "8091",
+        "Name": "HTTP Port",
+        "Description": "Server HTTP port (server list / lobby)",
+        "Ref": "HTTPPort"
+    }
+]

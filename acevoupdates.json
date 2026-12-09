@@ -1,0 +1,129 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Server Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "4564210",
+        "UpdateSourceArgs": "3058630",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create generator/scripts/mappings",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}generator/scripts/mappings",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Create generator/config",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}generator/config",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Create mods",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}mods",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/launch_payloads.py",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/launch_payloads.py",
+        "UpdateSourceArgs": "launch_payloads.py",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/kspkg.py",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/kspkg.py",
+        "UpdateSourceArgs": "kspkg.py",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/mappings/cars.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/mappings/cars.json",
+        "UpdateSourceArgs": "cars.json",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/mappings/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/mappings/events_practice.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/mappings/events_practice.json",
+        "UpdateSourceArgs": "events_practice.json",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/mappings/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/mappings/events_race_weekend.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/mappings/events_race_weekend.json",
+        "UpdateSourceArgs": "events_race_weekend.json",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/mappings/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: scripts/mappings/events_freeroam.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/scripts/mappings/events_freeroam.json",
+        "UpdateSourceArgs": "events_freeroam.json",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/scripts/mappings/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: config/defaults.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/config/defaults.json",
+        "UpdateSourceArgs": "defaults.json",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/config/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Payload Generator: LICENSE",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/zino1337/acevo-server/{{GeneratorRef}}/LICENSE",
+        "UpdateSourceArgs": "LICENSE",
+        "UpdateSourceTarget": "{{$FullRootDir}}generator/",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Start Script Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/BREAKER296/AMPTemplates/main/acevo-start.sh",
+        "UpdateSourceArgs": "acevo-start.sh",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Start Script Executable Flag",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "SetExecutableFlag",
+        "UpdateSourceArgs": "{{$FullBaseDir}}acevo-start.sh",
+        "SkipOnFailure": true
+    }
+]
