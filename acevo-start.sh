@@ -12,6 +12,7 @@ cd "$(dirname "$0")" || exit 1
 
 EXE=AssettoCorsaEVOServer.exe
 GEN_DIR="${ACEVO_GENERATOR_DIR:-$(cd .. && pwd)/generator}"
+unset ACEVO_MODS_DIR  # set by older template versions; the generator does not know it
 GEN="$GEN_DIR/scripts/launch_payloads.py"
 unset ACEVO_GENERATOR_DIR   # only used by this script; the generator warns about unknown ACEVO_* vars
 RUN_DIR="$(mktemp -d /tmp/acevo.XXXXXX)"
@@ -115,6 +116,19 @@ if [ ! -f "$WINEPREFIX/system.reg" ]; then
 fi
 
 # --- 3. server ---------------------------------------------------------------
+# The server overwrites its log file on every start, so after a crash + auto
+# restart the evidence is gone. Keep a copy of the previous run (last 10).
+SERVER_LOG_DIR="$WINEPREFIX/drive_c/users/$(whoami)/Saved Games/ACE-Server"
+SERVER_LOG="$SERVER_LOG_DIR/Assetto Corsa EVO Server.txt"
+LOG_ARCHIVE="$(pwd)/../server-logs"
+if [ -s "$SERVER_LOG" ]; then
+    mkdir -p "$LOG_ARCHIVE"
+    stamp=$(date -r "$SERVER_LOG" +%Y-%m-%d_%H-%M-%S 2>/dev/null || date +%Y-%m-%d_%H-%M-%S)
+    cp -f "$SERVER_LOG" "$LOG_ARCHIVE/server_$stamp.txt" \
+        && log "Previous server log saved as server-logs/server_$stamp.txt"
+    ls -1t "$LOG_ARCHIVE"/server_*.txt 2>/dev/null | tail -n +11 | xargs -r rm -f
+fi
+
 log "Starting $EXE (Wine $(wine --version 2>/dev/null), display $DISPLAY)"
 # Output filter: the server dumps its full configuration (incl. passwords) and
 # every loaded module/car at start. Drop those lines and mask any password value.
