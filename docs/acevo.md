@@ -66,9 +66,9 @@ Die tatsächlichen Ports stehen unter *Configuration → Network*. Der Container
 | `SERVER_MAX_PLAYERS: 16 exceeds track maximum 5` | Strecke hat weniger Boxenplätze – andere Strecke wählen. |
 | `EVENT_TRACK: unknown track … FREEROAM` | Free Roam gibt es nur in der Eifel – Event-Typ auf Practice/Race Weekend stellen. |
 | `Unknown ENV 'ACEVO_MODS_DIR' ignored` | Harmlos; ab Startskript v4 verschwunden. |
-| `connection closed … due to not established conn` alle paar Minuten | Meist ein Spiel, das den Server in der Serverliste abfragt. Harmlos, solange Beitreten klappt. |
+| `connection closed … due to not established conn` alle paar Minuten | Fremde Spieler aus der öffentlichen Serverliste, die am Fahrer-Passwort scheitern oder abbrechen (bei Ranked-Servern Hunderte pro Tag). Harmlos – Firewall und Server sind in Ordnung. |
 | `WeatherService detected recalc_interval_seconds 0` (Free Roam) | Harmlos, der Server setzt selbst 10 s. |
-| `Server exited with code 3` | Der Server hat sich selbst beendet (`abort()`), AMP startet ihn neu. Einmal in Free Roam mit Verbindungsversuchen beobachtet. Bei Wiederholung: Practice testen und die AMP-Konsole vor dem Absturz sichern. |
+| `Server exited with code 3` | Der Server beendet sich selbst (`abort()`, kein Crashdump); AMP startet ihn nach ca. 30 s neu, Spieler fliegen raus. Bisher **nur im Free Roam** (Build 0.10.0) beobachtet, meist 20–30 s nach einem fremden Verbindungsversuch. Empfehlung: **Practice / Race Weekend** verwenden, Free Roam nach Kunos-Updates erneut testen. Zählen: `grep -h "exited with code 3" AMP_Logs/*.log \| wc -l` |
 | `ServerEngineChannel: doesn't implement message handler for message WeatherNoiseData` | Harmlos, Meldung des Servers selbst. |
 | Passwörter im alten Log | Startskript ab v3 filtert sie; vorher geteilte Passwörter ändern. Der Server schreibt zusätzlich ein eigenes Log in die Wine-Umgebung (`C:\users\amp\Saved Games\ACE-Server\`). Es wird bei jedem Start überschrieben und gepuffert geschrieben (die letzten Sekunden fehlen); ab Startskript v4 liegt eine Kopie der letzten 10 Läufe in `acevo/server-logs/`. Diese Dateien enthalten Passwörter – nicht öffentlich teilen. |
 | Spielerliste / Konsolenfilter greifen nicht, einzelne `{` `}`-Zeilen im Log | Wine gibt Windows-Zeilenenden (`\r\n`) aus. Ab Startskript v5 entfernt; ältere Instanzen: `acevo-start.sh` aktualisieren. |
@@ -136,9 +136,9 @@ The actual ports are shown under *Configuration → Network*. The container uses
 | `SERVER_MAX_PLAYERS: 16 exceeds track maximum 5` | The track has fewer pit slots – choose another track. |
 | `EVENT_TRACK: unknown track … FREEROAM` | Free Roam only exists in the Eifel – set the event type to Practice/Race Weekend. |
 | `Unknown ENV 'ACEVO_MODS_DIR' ignored` | Harmless; gone since start script v4. |
-| `connection closed … due to not established conn` every few minutes | Usually a game client querying the server for the server list. Harmless as long as joining works. |
+| `connection closed … due to not established conn` every few minutes | Strangers from the public server list failing at the driver password or giving up (hundreds per day on ranked servers). Harmless – firewall and server are fine. |
 | `WeatherService detected recalc_interval_seconds 0` (Free Roam) | Harmless, the server falls back to 10 s. |
-| `Server exited with code 3` | The server ended itself (`abort()`); AMP restarts it. Seen once in Free Roam during connection attempts. If it repeats: test Practice and save the AMP console before the crash. |
+| `Server exited with code 3` | The server ends itself (`abort()`, no crash dump); AMP restarts it after ~30 s and players are dropped. So far seen **only in Free Roam** (build 0.10.0), usually 20–30 s after a stranger's connection attempt. Recommendation: use **Practice / Race Weekend**, retest Free Roam after Kunos updates. Count: `grep -h "exited with code 3" AMP_Logs/*.log \| wc -l` |
 | `ServerEngineChannel: doesn't implement message handler for message WeatherNoiseData` | Harmless, message from the server itself. |
 | Passwords in an old log | Start script v3+ filters them; change passwords you shared before. The server also writes its own log inside the Wine prefix (`C:\users\amp\Saved Games\ACE-Server\`). It is overwritten on every start and buffered (the last seconds are missing); since start script v4 a copy of the last 10 runs is kept in `acevo/server-logs/`. These files contain passwords – do not share them publicly. |
 | Player list / console filter not working, single `{` `}` lines in the log | Wine outputs Windows line endings (`\r\n`). Stripped since start script v5; older instances: update `acevo-start.sh`. |
