@@ -16,6 +16,7 @@
 - **Konfiguration:** Der Server liest keine Konfigurationsdatei, sondern bekommt alles als komprimierte Pakete (`-serverconfig` / `-seasondefinition`). Diese erzeugt der Generator aus [zino1337/acevo-server](https://github.com/zino1337/acevo-server) (MIT), der beim **Update** in einer festen Version geladen wird (*Advanced → Generator Version*).
 - **Konsolenfilter:** Das Startskript entfernt den Konfigurations-Dump (inkl. Passwörter), Modul- und Autolisten und maskiert Passwörter als `***`.
 - **Spielerliste:** AMP zeigt Fahrer mit Name und Steam-ID an, sobald ihr Auto erzeugt wird, und entfernt sie beim Verlassen (ab Template-Version 3).
+- **CPU / RAM:** AMP misst den Wine-Prozess `AssettoCorsaEVOServer.exe` über `App.MonitorChildProcessName` (ab Template-Version 5; Leerlauf ca. 1 GB RAM, CPU nahe 0 %).
 
 ### Ersteinrichtung
 
@@ -86,6 +87,7 @@ Die tatsächlichen Ports stehen unter *Configuration → Network*. Der Container
 - **Configuration:** the server reads no config file; it gets everything as compressed payloads (`-serverconfig` / `-seasondefinition`), built by the generator from [zino1337/acevo-server](https://github.com/zino1337/acevo-server) (MIT), pinned and downloaded on **Update** (*Advanced → Generator Version*).
 - **Console filter:** the start script removes the config dump (incl. passwords), module and car lists, and masks passwords as `***`.
 - **Player list:** AMP shows drivers with name and Steam ID once their car is created and removes them when they leave (template version 3+).
+- **CPU / RAM:** AMP measures the Wine process `AssettoCorsaEVOServer.exe` via `App.MonitorChildProcessName` (template version 5+; idle approx. 1 GB RAM, CPU near 0 %).
 
 ### First setup
 
